@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>情報まとめサイト - ゲーム＆ホビー</title>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+    .card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+    #adBanner img { max-width: 100%; height: auto; }
+    h2 { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <h1>🎮 ゲーム＆ホビー情報まとめ</h1>
+
+  <h2>おすすめリンク</h2>
+  <div id="infoContainer"></div>
+
+  <h2>最新トピック（コトブキヤ・バンダイナムコ）</h2>
+  <div id="latestTopics"></div>
+
+  <h2>おすすめ広告</h2>
+  <div id="adBanner"></div>
+
+  <script>
+    // 情報カード一覧
+    const infoList = [
+      { title: "AWSとは？", link: "https://aws.amazon.com/jp/" },
+      { title: "JavaScript入門", link: "https://developer.mozilla.org/ja/docs/Web/JavaScript" },
+      { title: "アフィリエイトの始め方", link: "https://affiliate.amazon.co.jp/" }
+    ];
+    const infoContainer = document.getElementById("infoContainer");
+    infoList.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<strong>${item.title}</strong><br><a href="${item.link}" target="_blank">リンクを見る</a>`;
+      infoContainer.appendChild(card);
+    });
+
+    // 最新トピック（コトブキヤ・バンダイナムコ）
+    const topics = [
+      { title: "リトルナイトメア3発売開始", url: "https://lo3al.bn-ent.net/" },
+      { title: "ONE PIECE BASE SHOP開店", url: "https://www.bandainamco.co.jp/releases/" },
+      { title: "コトブキヤ新作フィギュア情報", url: "https://www.kotobukiya.co.jp/news/" },
+      { title: "バンダイナムコ20周年キャンペーン", url: "https://www.bandainamco.co.jp/releases/" },
+      { title: "コトブキヤイベント開催情報", url: "https://www.kotobukiya.co.jp/event/" }
+    ];
+    const topic = topics[Math.floor(Math.random() * topics.length)];
+    const latest = document.getElementById("latestTopics");
+    latest.innerHTML = `<a href="${topic.url}" target="_blank">${topic.title}</a>`;
+
+    // 広告バナー（ランダム表示）
+    const ads = [
+      { img: "banner1.jpg", link: "https://affiliate.example.com/item1" },
+      { img: "banner2.jpg", link: "https://affiliate.example.com/item2" }
+    ];
+    const ad = ads[Math.floor(Math.random() * ads.length)];
+    document.getElementById("adBanner").innerHTML = `
+      <a href="${ad.link}" target="_blank">
+        <img src="https://your-s3-bucket.s3.amazonaws.com/${ad.img}" alt="おすすめ商品">
+      </a>
+    `;
+  </script>
+</body>
+</html>
